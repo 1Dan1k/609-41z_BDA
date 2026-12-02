@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — AI/Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page page--auth">
+  <main class="auth">
+    <section class="auth-brand">
+      <a class="logo" href="index.html">AI/Web</a>
+      <div class="auth-brand__content">
+        <h1 class="auth-brand__title">Ваш следующий<br>проект начинается<br>с одной идеи.</h1>
+        <p class="auth-brand__text">Сохраните свои идеи и продолжайте создавать вместе с ИИ.</p>
+        <div class="quote-card">
+          <span class="quote-card__label">ВЫ → AI/WEB</span>
+          <h2 class="quote-card__title">«Давай создадим<br>что-нибудь полезное».</h2>
+          <p class="quote-card__text">Начните с простого. Развивайте своё.</p>
+        </div>
+      </div>
+      <p class="auth-brand__bottom">ИИ помогает. Решения принимаете вы.</p>
+    </section>
+    <section class="auth-form">
+      <a class="auth-form__back" href="index.html">← На главную</a>
+      <div class="auth-form__wrap">
+        <h2 class="auth-form__title" id="formTitle">С возвращением</h2>
+        <p class="auth-form__subtitle" id="formSubtitle">Войдите, чтобы продолжить свой проект.</p>
+        <form id="authForm">
+          <label class="auth-form__label" for="email">Email</label>
+          <input class="auth-form__input" id="email" type="email" placeholder="you@example.com" required>
+          <label class="auth-form__label" for="password">Пароль</label>
+          <input class="auth-form__input" id="password" type="password" placeholder="Введите пароль" minlength="6" required>
+          <a class="auth-form__forgot" href="#" id="forgotLink">Забыли пароль?</a>
+          <button class="button button--dark auth-form__submit" type="submit" id="submitButton">Войти в аккаунт ↗</button>
+        </form>
+        <p class="auth-form__switch" id="switchText">Нет аккаунта? <button class="auth-form__switch-button" type="button" id="switchButton">Зарегистрироваться</button></p>
+        <p class="auth-form__message" id="formMessage"></p>
+      </div>
+      <p class="auth-form__legal">Продолжая, вы принимаете условия использования<br>и политику конфиденциальности.</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

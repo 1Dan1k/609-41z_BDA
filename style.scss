@@ -1,0 +1,837 @@
+$ink: #202122;
+$ink-hover: #444946;
+$muted: #5f6362;
+$text-soft: #555b57;
+$text-light: #6f746e;
+$text-number: #7c837b;
+$bg: #f7f8f5;
+$white: #fff;
+$line: #dee1da;
+$line-strong: #cbd1c7;
+$accent: #d5f47a;
+$accent-glow: rgba(213, 244, 122, 0.25);
+$soft-green: #eff3e8;
+$process-bg: #f1f4ed;
+$eyebrow-bg: #e9eee4;
+
+$font-main: Arial, Helvetica, sans-serif;
+$container-width: 1100px;
+
+// Адаптивность (ширина экрана)
+$bp-desktop: 1024px; // ноутбук и планшет 
+$bp-tablet: 768px;   // планшет вертикально
+$bp-mobile: 480px;   // телефон
+
+// main
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: $bg;
+  color: $ink;
+  font-family: $font-main;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,h2,h3,p {
+  margin-top: 0;
+}
+
+:focus-visible {
+  outline: 2px solid $ink;
+  outline-offset: 2px;
+}
+
+.container {
+  width: calc(100% - 48px);
+  max-width: $container-width;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &--dark {
+    background: $ink;
+    color: $white;
+
+    &:hover {
+      background: $ink-hover;
+      transform: translateY(-1px);
+    }
+  }
+
+  &--light {
+    background: $white;
+    border-color: $line;
+    color: $ink;
+
+    &:hover {
+      border-color: #9da39c;
+    }
+  }
+
+  &--small {
+    min-height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  &--demo {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+}
+
+//подпись над заголовком
+.eyebrow {
+  display: inline-block;
+  color: $text-light;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+
+  &--hero {
+    padding: 5px 8px;
+    background: $eyebrow-bg;
+  }
+}
+
+.header {
+  height: 76px;
+  background: rgba(247, 248, 245, 0.96);
+  border-bottom: 1px solid $line;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    height: 100%;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__link {
+    color: $text-soft;
+    font-size: 14px;
+  }
+
+  &__toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  &__link {
+    color: $text-soft;
+    font-size: 14px;
+
+    &:hover {
+      color: $ink;
+    }
+  }
+}
+
+.hero {
+  padding: 74px 0 78px;
+  background: $bg;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+  }
+
+  &__title {
+    margin: 18px 0 14px;
+    font-size: clamp(40px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -2px;
+  }
+
+  &__text {
+    max-width: 440px;
+    color: $muted;
+    font-size: 15px;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  &__note {
+    margin: 18px 0 0;
+    color: $text-light;
+    font-size: 12px;
+  }
+}
+
+.demo-window {
+  padding: 16px;
+  border-radius: 10px;
+  background: $ink;
+  color: $white;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+
+  &__top,
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #c5c9c4;
+    font-size: 11px;
+  }
+
+  &__bottom {
+    margin-top: 12px;
+  }
+}
+
+.demo-message {
+  margin: 18px 0 12px;
+  padding: 14px;
+  border-radius: 6px;
+  background: #373b39;
+  color: #e7e9e5;
+  font-size: 13px;
+
+  &__label {
+    color: $accent;
+    font-size: 11px;
+  }
+
+  &__text {
+    margin: 7px 0 0;
+  }
+}
+
+.demo-answer {
+  padding: 20px;
+  border-radius: 7px;
+  background: $accent;
+  color: $ink;
+
+  &__label {
+    color: #505a39;
+    font-size: 11px;
+  }
+
+  &__title {
+    margin: 10px 0 4px;
+    font-size: 22px;
+  }
+
+  &__text {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.section-heading {
+  margin-bottom: 28px;
+
+  &--loose {
+    margin-bottom: 34px;
+  }
+
+  &__title {
+    margin: 8px 0 5px;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+  }
+
+  &__text {
+    margin: 0;
+    color: $muted;
+    font-size: 14px;
+  }
+}
+
+.features {
+  background: $white;
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+.feature-card {
+  min-height: 205px;
+  padding: 22px;
+  border-radius: 8px;
+  background: $bg;
+
+  &__number {
+    color: $text-number;
+    font-size: 12px;
+  }
+
+  &__title {
+    margin: 13px 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__text {
+    min-height: 48px;
+    margin-bottom: 12px;
+    color: $muted;
+    font-size: 14px;
+  }
+
+  &__tag {
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+.process {
+  background: $process-bg;
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+.step {
+  padding-top: 14px;
+  border-top: 1px solid $line-strong;
+
+  &__number {
+    color: $text-number;
+    font-size: 12px;
+  }
+
+  &__title {
+    margin: 12px 0 7px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  &__text {
+    max-width: 290px;
+    margin: 0;
+    color: $muted;
+    font-size: 14px;
+  }
+}
+
+.callout {
+  padding: 38px 0;
+  background: $accent;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  &__title {
+    margin: 0 0 5px;
+    font-size: 25px;
+    font-weight: 600;
+  }
+
+  &__text {
+    margin: 0;
+    color: #596044;
+    font-size: 14px;
+  }
+}
+
+.footer {
+  padding: 28px 0 18px;
+  background: $white;
+
+  &__top,
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  &__tagline {
+    margin: 4px 0 0;
+    color: $text-light;
+    font-size: 12px;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 22px;
+  }
+
+  &__link {
+    color: $text-soft;
+    font-size: 14px;
+
+    &:hover {
+      color: $ink;
+    }
+
+    &--small {
+      font-size: 12px;
+    }
+  }
+
+  &__bottom {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid $line;
+    color: $text-light;
+    font-size: 12px;
+  }
+}
+
+//  страницы входа
+.page--auth {
+  min-height: 100vh;
+  background: $white;
+}
+
+//  две колонки
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+//  левая колонка
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  padding: 36px 9%;
+  background: $soft-green;
+
+  &__content {
+    width: 100%;
+    max-width: 490px;
+    margin: auto;
+  }
+
+  &__title {
+    margin: 0 0 22px;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -1.4px;
+  }
+
+  &__text {
+    max-width: 350px;
+    color: $muted;
+    font-size: 15px;
+  }
+
+  &__bottom {
+    margin: 0;
+    color: $text-light;
+    font-size: 13px;
+  }
+}
+
+.quote-card {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 10px;
+  background: $accent;
+
+  &__label {
+    font-size: 12px;
+  }
+
+  &__title {
+    margin: 14px 0 12px;
+    font-size: 23px;
+    line-height: 1.3;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 13px;
+  }
+}
+
+//  правая колонка
+.auth-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 10%;
+
+  &__back {
+    position: absolute;
+    top: 38px;
+    right: 9%;
+    font-size: 14px;
+  }
+
+  &__wrap {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  &__subtitle {
+    margin-bottom: 30px;
+    color: $muted;
+    font-size: 15px;
+  }
+
+  &__label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 14px;
+  }
+
+  &__input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid $line;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 15px;
+
+    &:focus {
+      border-color: #858d81;
+      box-shadow: 0 0 0 3px $accent-glow;
+    }
+  }
+
+  &__forgot {
+    display: block;
+    margin: 12px 0 22px;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  &__submit {
+    width: 100%;
+  }
+
+  &__switch {
+    margin-top: 22px;
+    color: $muted;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  &__switch-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $ink;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__message {
+    min-height: 20px;
+    margin: 12px 0 0;
+    color: #58633d;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  &__legal {
+    margin: 28px 0 0;
+    color: $text-light;
+    text-align: center;
+    font-size: 12px;
+  }
+}
+
+// Адаптивность 
+@media (max-width: $bp-desktop) {
+  .hero {
+    padding: 60px 0;
+
+    &__grid {
+      gap: 40px;
+    }
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .features__list {
+    gap: 14px;
+  }
+
+  .feature-card {
+    padding: 18px;
+  }
+
+  .process__list {
+    gap: 20px;
+  }
+
+  .auth-brand {
+    padding: 32px 6%;
+  }
+
+  .auth-form {
+    padding: 80px 6%;
+
+    &__back {
+      right: 6%;
+    }
+  }
+}
+
+//  Планшет 
+@media (max-width: $bp-tablet) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .header {
+    position: relative;
+    z-index: 50;
+    height: auto;
+    min-height: 66px;
+
+    &__inner {
+      min-height: 66px;
+      gap: 10px;
+    }
+
+    &__logo {
+      order: 1;
+      margin-right: auto;
+      font-size: 20px;
+    }
+
+    &__actions {
+      order: 2;
+      margin-right: auto;
+      gap: 10px;
+    }
+
+    &__toggle {
+      order: 3;
+      display: block;
+      font-size: 23px;
+    }
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    max-height: 0;
+    padding: 0 16px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    background: $white;
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.08);
+    transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.35s ease, visibility 0.35s;
+
+    &--open {
+      max-height: 260px;
+      padding: 10px 16px 16px;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .hero {
+    padding: 48px 0;
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+  }
+
+  .section {
+    padding: 50px 0;
+  }
+
+  .section-heading__title {
+    font-size: 26px;
+  }
+
+  .features__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature-card {
+    min-height: 0;
+
+    &:last-child {
+      grid-column: 1 / -1;
+    }
+
+    &__text {
+      min-height: 0;
+    }
+  }
+
+  .process__list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .callout__inner,
+  .footer__top,
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer__nav {
+    flex-wrap: wrap;
+  }
+
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand {
+    min-height: 520px;
+    padding: 28px 24px;
+
+    &__content {
+      margin: 60px auto;
+    }
+  }
+
+  .auth-form {
+    min-height: 620px;
+    padding: 90px 24px 40px;
+
+    &__back {
+      top: 28px;
+      right: 24px;
+    }
+  }
+}
+
+//  Телефон 
+@media (max-width: $bp-mobile) {
+  .header {
+    &__link {
+      display: none;
+    }
+  }
+
+  .hero {
+    padding: 36px 0;
+
+    &__title {
+      font-size: 36px;
+      letter-spacing: -1.2px;
+    }
+
+    &__buttons {
+      flex-direction: column;
+    }
+
+    &__button {
+      width: 100%;
+    }
+  }
+
+  .features__list {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading__title {
+    font-size: 24px;
+  }
+
+  .callout__title {
+    font-size: 22px;
+  }
+
+  .auth-brand {
+    min-height: 0;
+    padding: 24px 20px;
+
+    &__content {
+      margin: 40px auto;
+    }
+  }
+
+  .auth-form {
+    min-height: 0;
+    padding: 80px 20px 32px;
+
+    &__back {
+      right: 20px;
+    }
+  }
+}
